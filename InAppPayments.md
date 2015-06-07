@@ -31,7 +31,7 @@ dependencies {
 }
 ```
 
-### Sending an Bitcoin-URI-based request (BIP21)
+### Requesting coins using a Bitcoin-URI (BIP21)
 
 Have a look at the Javadoc for the class `BitcoinIntegration`.
 
@@ -108,7 +108,7 @@ protected void onActivityResult(int requestCode, int resultCode, Intent result)
 }
 ```
 
-### Request coins using a payment request message (BIP70)
+### Requesting coins using a payment request message (BIP70)
 
 You can also pass a payment request message into the wallet app. This is mainly meant for fetching a payment request from a server and passing it into the app. You're responsible for formatting the ProtoBuf message yourself. Payment requests can be signed by the server which can make them more secure than BIP21 URI-based requests.
 
