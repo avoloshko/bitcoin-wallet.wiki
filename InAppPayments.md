@@ -61,7 +61,7 @@ action = android.intent.action.VIEW
 data = bitcoin:1PZmMahjbfsTy6DsaRyfStzoWTPppWwDnZ?amount=0.1
 ```
 
-The URI is formatted according to [BIP21](https://en.bitcoin.it/wiki/BIP_0021).
+The URI is formatted according to [BIP21](https://github.com/bitcoin/bips/blob/master/bip-0021.mediawiki).
 
 #### Retrieving the result
 
@@ -157,3 +157,5 @@ protected void onActivityResult(int requestCode, int resultCode, Intent result)
     }
 }
 ```
+
+The messages are formatted according to [BIP70](https://github.com/bitcoin/bips/blob/master/bip-0070.mediawiki).
