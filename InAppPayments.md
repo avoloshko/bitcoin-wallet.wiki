@@ -41,13 +41,13 @@ Have a look at the Javadoc for the class `BitcoinIntegration`.
 ```
 class de.schildbach.wallet.integration.android.BitcoinIntegration
 
-/*
+/**
  * Request specific amount of Bitcoins from user,
  * without feedback from the app.
  */
 static void request(Context context, String address, long amount);
 
-/*
+/**
  * Request specific amount of Bitcoins from user,
  * with feedback from the app.
  */    
@@ -95,6 +95,56 @@ protected void onActivityResult(int requestCode, int resultCode, Intent result)
     {
         String txHash = BitcoinIntegration.transactionHashFromResult(result);
         if (txHash != null)
+        {
+            // thank you!
+            // (but: no guarantees)
+        }
+    }
+    else if (resultCode == Activity.RESULT_CANCELED)
+    {
+        // cancelled
+    }
+    else
+    {
+        // something went wrong
+    }
+}
+```
+
+### Request coins using a payment request message (BIP70)
+
+You can also pass a payment request message into the wallet app. This is mainly meant for fetching a payment request from a server and passing it into the app. You're responsible for formatting the ProtoBuf message yourself. Payment requests can be signed by the server which can make them more secure than BIP21 URI-based requests.
+
+```
+/**
+ * Request payment from user, without feedback from the app.
+ */
+static void request(Context context, byte[] paymentRequest);
+
+/**
+ * Request payment from user, with feedback from the app.
+ */
+static void requestForResult(Activity activity, int requestCode, byte[] paymentRequest)
+```
+
+Apps will return a payment message in the result intent. Use this method to retrieve it:
+
+```
+/**
+ * Get BIP70 payment message from result intent.
+ */
+static byte[] paymentFromResult(Intent result)
+```
+
+If you pass this message to your server, it can verify the payment more quickly. Again, here is an example of code for using the result:
+
+```
+protected void onActivityResult(int requestCode, int resultCode, Intent result)
+{
+    if (requestCode == REQUEST_CODE && resultCode == Activity.RESULT_OK)
+    {
+        byte[] paymentMessage = BitcoinIntegration.paymentFromResult(result);
+        if (paymentMessage != null)
         {
             // thank you!
             // (but: no guarantees)
