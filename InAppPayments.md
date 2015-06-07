@@ -31,6 +31,10 @@ dependencies {
 }
 ```
 
+### License
+
+The integration-android library and the examples on this page are licensed under [Apache License Version 2.0](https://www.apache.org/licenses/LICENSE-2.0).
+
 ### Requesting coins using a Bitcoin-URI (BIP21)
 
 Have a look at the Javadoc for the class `BitcoinIntegration`.
