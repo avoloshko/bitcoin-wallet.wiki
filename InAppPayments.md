@@ -1,8 +1,7 @@
 ## How to integrate in-app payments in your Android app.
 
-*This document describes API version 1.0. API version 2.0 has just been released into
-beta, which adds the ability to use BIP70 formatted payment requests and get a payment
-message as a result. I will extend this document shortly.*
+*API version 2.0 has been released, which adds the ability to use BIP70 formatted payment
+requests and get a payment message as a result. I will extend this document shortly.*
 
 ### Introduction
 
@@ -17,10 +16,29 @@ Check out the code from the repository. There are two subprojects for in-app pay
      A minimal example app to demonstrate integration of Bitcoin payments into
      your Android app.
 
-Have a look at the Javadoc for the class `BitcoinIntegration`.
+### Using Maven
+
+```
+<dependency>
+    <groupId>de.schildbach.wallet</groupId>
+    <artifactId>integration-android</artifactId>
+    <version>2.0</version>
+</dependency>
+```
+
+### Using Gradle
+
+```
+dependencies {
+    compile 'de.schildbach.wallet:integration-android:2.0'
+}
+```
 
 ### Sending the request
 
+Have a look at the Javadoc for the class `BitcoinIntegration`.
+
+```
     class de.schildbach.wallet.integration.android.BitcoinIntegration
 
     /*
@@ -35,6 +53,7 @@ Have a look at the Javadoc for the class `BitcoinIntegration`.
      */    
     static void requestForResult(Activity activity, int requestCode,
                                  String address, long amount);
+```
 
 Methods for requests without amount are also available!
 
@@ -54,15 +73,18 @@ Some apps return a result through onActivityResult() after the user has gone thr
 
 You can use this convenience method to fetch the hash:
 
+```
     class de.schildbach.wallet.integration.android.BitcoinIntegration
 
     /**
      * Get transaction hash from result intent.
      */
     static String transactionHashFromResult(final Intent result);
+```
 
 This is an example of code for using the result:
 
+```
     protected void onActivityResult(int requestCode, int resultCode, Intent result)
     {
         if (requestCode == REQUEST_CODE && resultCode == Activity.RESULT_OK)
@@ -83,3 +105,4 @@ This is an example of code for using the result:
             // something went wrong
         }
    }
+```
