@@ -34,7 +34,7 @@ dependencies {
 }
 ```
 
-### Sending the request
+### Sending an Bitcoin-URI-based request (BIP21)
 
 Have a look at the Javadoc for the class `BitcoinIntegration`.
 
@@ -64,9 +64,9 @@ action = android.intent.action.VIEW
 data = bitcoin:1PZmMahjbfsTy6DsaRyfStzoWTPppWwDnZ?amount=0.1
 ```
 
-The URL is formatted to [BIP21 standard](https://en.bitcoin.it/wiki/BIP_0021).
+The URI is formatted according to [BIP21](https://en.bitcoin.it/wiki/BIP_0021).
 
-### Retrieving the result
+#### Retrieving the result
 
 Some apps return a result through onActivityResult() after the user has gone through the sending process. In this case you can read some useful extras:
 
