@@ -1,8 +1,5 @@
 ## How to integrate in-app payments in your Android app.
 
-*API version 2.0 has been released, which adds the ability to use BIP70 formatted payment
-requests and get a payment message as a result. I will extend this document shortly.*
-
 ### Introduction
 
 You might want to send Bitcoins from your app. A common example is a donation button.
