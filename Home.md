@@ -1,1 +1,1 @@
-Welcome to the bitcoin-wallet wiki!
+Welcome to the litecoin-wallet wiki!
